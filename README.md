@@ -4,8 +4,8 @@ A unified terminal UI for Linux observability via eBPF. Think `htop` or `k9s`,
 but spanning the entire system surface: process execution, network, files,
 disk I/O, CPU scheduling, memory, and security events.
 
-bpftop bundles 55 tools — inspired by [BCC](https://github.com/iovisor/bcc) and
-[bpftrace](https://github.com/bpftrace/bpftrace) — into a single Go binary with
+bpftop bundles 55 tools - inspired by [BCC](https://github.com/iovisor/bcc) and
+[bpftrace](https://github.com/bpftrace/bpftrace) - into a single Go binary with
 no runtime dependencies on `libbcc`, `libbpf`, or `clang`. Switch between tools
 with one keystroke instead of opening ten terminals.
 
@@ -37,7 +37,7 @@ with one keystroke instead of opening ten terminals.
 - **Per-row severity coloring**: root-spawned processes orange, dropped TCP
   packets red, slow I/O orange→red by latency band, denied capabilities red.
 - **Adaptive column layout**: flex-style proportional column widths that
-  respond to terminal resize via SIGWINCH — no wrapping, no dead space.
+  respond to terminal resize via SIGWINCH - no wrapping, no dead space.
 - **Friendly preflight errors**: instead of cryptic `kprobe: no such file`
   messages, bpftop checks `/proc/kallsyms` and tells you which kernel module
   is missing (e.g. "load the XFS module or mount an XFS filesystem").
@@ -178,10 +178,10 @@ sudo ./bpftop
 
 The `make` target does two things:
 
-1. **`go generate`** — runs `cilium/ebpf/cmd/bpf2go` for every BPF C program,
+1. **`go generate`** - runs `cilium/ebpf/cmd/bpf2go` for every BPF C program,
    producing `*_bpfel.go` / `*_bpfeb.go` files containing the compiled BPF
    object as a byte slice plus Go bindings. This needs `clang`/`llvm`.
-2. **`go build`** — compiles the Go code into a single static binary.
+2. **`go build`** - compiles the Go code into a single static binary.
 
 The BPF objects are embedded in the binary, so the final artifact has no
 runtime dependency on clang or libbpf.
@@ -197,7 +197,7 @@ running kernel's BTF:
 bpftool btf dump file /sys/kernel/btf/vmlinux format c > headers/vmlinux.h
 ```
 
-Once generated, the same binary works on any kernel with BTF — CO-RE handles
+Once generated, the same binary works on any kernel with BTF - CO-RE handles
 struct layout differences at load time.
 
 ## Usage
@@ -239,9 +239,9 @@ so plain-text tools still produce something visible.
 
 | Key | Output |
 |-----|--------|
-| `w` | CSV — `/tmp/bpftop-<tool>-<ts>.csv` |
-| `F` | Process-tree flamegraph SVG — `./bpftop-flame-<ts>.svg`, weighted by CPU% sampled over 250ms |
-| `P` | View snapshot SVG — `./bpftop-view-<ts>.svg`, current panel as text |
+| `w` | CSV - `/tmp/bpftop-<tool>-<ts>.csv` |
+| `F` | Process-tree flamegraph SVG - `./bpftop-flame-<ts>.svg`, weighted by CPU% sampled over 250ms |
+| `P` | View snapshot SVG - `./bpftop-view-<ts>.svg`, current panel as text |
 
 ### Keybindings
 
@@ -252,19 +252,19 @@ so plain-text tools still produce something visible.
 | `↑` / `↓` (or `j`/`k`) | Scroll table rows |
 | `Enter` | Open the detail panel for the selected row |
 | `/` | Open the filter bar (substring match across all cells) |
-| `Ctrl+F` | Open the global filter — applies to every module, persists on switch |
+| `Ctrl+F` | Open the global filter - applies to every module, persists on switch |
 | `Esc` | Clear the active filter |
 | `g` | Pivot the selected row's PID into another module (Files/Network/Security/Exec) |
 | `b` | Bookmark / unbookmark the PID under the cursor; rows render with an orange ★ |
 | `c` | Reset the active histogram (accumulating views only) |
-| `t` | Toggle 10s time-window mode — histograms auto-reset every 10s so the view always reflects recent activity |
-| `d` | Toggle diff mode — snapshots current histograms as a baseline, then shows the delta on subsequent renders |
-| `H` | Toggle heatmap view — single-line color strip instead of bar histograms |
-| `X` | Process explorer overlay — full `/proc/<pid>` dump (status, cmdline, fds, cgroup, children) |
-| `L` | Lineage tree overlay — ancestor chain + descendant tree for the selected PID |
-| `T` | Top-N overlay — aggregated counts grouped by COMM/PID for the active view |
-| `O` | Cross-module overview — one-page dashboard of every module's event rate + sparkline |
-| `S` | PID slice overlay — ↑/↓ cycles the local filter through the top contributors, one at a time |
+| `t` | Toggle 10s time-window mode - histograms auto-reset every 10s so the view always reflects recent activity |
+| `d` | Toggle diff mode - snapshots current histograms as a baseline, then shows the delta on subsequent renders |
+| `H` | Toggle heatmap view - single-line color strip instead of bar histograms |
+| `X` | Process explorer overlay - full `/proc/<pid>` dump (status, cmdline, fds, cgroup, children) |
+| `L` | Lineage tree overlay - ancestor chain + descendant tree for the selected PID |
+| `T` | Top-N overlay - aggregated counts grouped by COMM/PID for the active view |
+| `O` | Cross-module overview - one-page dashboard of every module's event rate + sparkline |
+| `S` | PID slice overlay - ↑/↓ cycles the local filter through the top contributors, one at a time |
 | `F` | Export process-tree flamegraph SVG (CPU%-weighted, 250ms sample) |
 | `P` | Export the active view as an SVG snapshot |
 | `w` | Export the current table to `/tmp/bpftop-<tool>-<ts>.csv` |
@@ -312,17 +312,17 @@ Each module:
 
 1. Defines its BPF C programs in `*_bpf.c` (with `//go:build ignore`).
 2. Declares them in `gen.go` via `//go:generate bpf2go` directives.
-3. Implements the `modules.Module` interface in `<name>.go` — `Attach()`,
+3. Implements the `modules.Module` interface in `<name>.go` - `Attach()`,
    `Detach()`, `Update()`, `View()` plus subtab navigation.
 4. Embeds `util.ModuleBase` for shared filter / event-rate / dirty-flag
-   plumbing — every module gets `SetFilter`, `EventRate`, `ExportRows`,
+   plumbing - every module gets `SetFilter`, `EventRate`, `ExportRows`,
    `NeedsRebuild` for free.
 
 The `util` package contains:
 
 - **Highlight library** (`highlight.go`): tailspin-style regex post-process
   on rendered table strings. Colorizes IPs, paths, timestamps, capabilities,
-  signals after the table widget has done its layout — avoids the bubbles/
+  signals after the table widget has done its layout - avoids the bubbles/
   table `runewidth` ANSI-width bug where per-cell color codes break column
   alignment.
 - **Flex column helpers** (`ui.go`): `FillColumn`, `FillFlex`,
@@ -341,7 +341,7 @@ The `util` package contains:
 ## Adding a new tool
 
 1. Drop the BPF C program into `modules/<area>/<tool>_bpf.c` with a
-   `//go:build ignore` header. Use existing programs as templates — they
+   `//go:build ignore` header. Use existing programs as templates - they
    share `common.h` (histogram helpers, `AF_INET` constants).
 2. Add a line to `modules/<area>/gen.go`:
    ```go
@@ -395,13 +395,13 @@ GPL-2.0 (matches the license declared in each BPF C program).
 
 ## Acknowledgements
 
-- [iovisor/bcc](https://github.com/iovisor/bcc) — the original tool set whose
+- [iovisor/bcc](https://github.com/iovisor/bcc) - the original tool set whose
   designs bpftop draws from.
-- [cilium/ebpf](https://github.com/cilium/ebpf) — pure-Go eBPF library and
+- [cilium/ebpf](https://github.com/cilium/ebpf) - pure-Go eBPF library and
   `bpf2go` codegen.
 - [charmbracelet/bubbletea](https://github.com/charmbracelet/bubbletea) and
-  [lipgloss](https://github.com/charmbracelet/lipgloss) — the TUI runtime
+  [lipgloss](https://github.com/charmbracelet/lipgloss) - the TUI runtime
   and styling.
-- [bensadeh/tailspin](https://github.com/bensadeh/tailspin) — inspired the
+- [bensadeh/tailspin](https://github.com/bensadeh/tailspin) - inspired the
   semantic-pattern highlighting (IPs, paths, latencies, capabilities) that
   bpftop applies to every visible table.
